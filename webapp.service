@@ -1,0 +1,13 @@
+[Unit]
+Description=Demo HTTP server
+After=network.target
+
+[Service]
+Type=simple
+User=hsy
+WorkingDirectory=/home/hsy/lab
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
