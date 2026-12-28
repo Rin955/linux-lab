@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bigmem
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bigmem
+  template:
+    metadata:
+      labels:
+        app: bigmem
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
