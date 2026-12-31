@@ -1,0 +1,14 @@
+FROM python:3.12-alpine AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install \
+  -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  -r requirements.txt
+
+FROM python:3.12-alpine
+RUN adduser -D appuser
+WORKDIR /app
+COPY --from=builder /install /usr/local
+COPY --chown=appuser:appuser app.py .
+USER appuser
+CMD ["python", "app.py"]

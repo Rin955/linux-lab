@@ -1,0 +1,16 @@
+services:
+  cache:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: redis:7-alpine
+    depends_on:
+      cache:
+        condition: service_healthy
+    command: ["sh", "-c",
+      "while true; do redis-cli -h cache ping; sleep 5; done"]
